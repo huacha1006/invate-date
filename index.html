@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一个邀请</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { overflow: hidden; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 20px;
+  }
+
+  .card {
+    background: #fffbf5;
+    border-radius: 24px;
+    padding: 48px 36px 40px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(252, 182, 159, 0.3), 0 4px 12px rgba(0,0,0,0.05);
+    animation: floatIn 0.7s ease-out;
+  }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .heart-icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #c44569;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .message {
+    font-size: 16px;
+    color: #786452;
+    line-height: 1.8;
+    margin-bottom: 36px;
+    white-space: pre-line;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 16px 0;
+    border: none;
+    border-radius: 16px;
+    font-size: 19px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s, font-size 0.3s;
+    letter-spacing: 1px;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #f78fb3, #f8a5c2);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(247, 143, 179, 0.4);
+  }
+
+  .btn-yes:hover {
+    box-shadow: 0 8px 28px rgba(247, 143, 179, 0.55);
+  }
+
+  .btn-no {
+    background: #f0e6da;
+    color: #a0886e;
+  }
+
+  .btn-no:hover {
+    background: #e8d8c4;
+  }
+
+  .result {
+    margin-top: 24px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #c44569;
+    animation: fadeInUp 0.4s ease-out;
+    display: none;
+  }
+
+  .result.show {
+    display: block;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .emoji-float {
+    position: fixed;
+    font-size: 30px;
+    pointer-events: none;
+    animation: floatUp 1.5s ease-out forwards;
+    z-index: 999;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-120px) scale(1.8); }
+  }
+
+  .btn-group:has(.btn-no:hover) .btn-yes {
+    transform: scale(1.12);
+    font-size: 22px;
+    box-shadow: 0 8px 26px rgba(247, 143, 179, 0.55);
+  }
+
+  .note {
+    margin-top: 24px;
+    font-size: 12px;
+    color: #c0b2a4;
+  }
+
+  .note span {
+    background: #fff0e0;
+    border-radius: 8px;
+    padding: 2px 8px;
+  }
+
+  /* ---- Modal ---- */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal {
+    background: #fffbf5;
+    border-radius: 20px;
+    padding: 36px 30px 30px;
+    max-width: 340px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .modal-overlay.open .modal {
+    transform: scale(1);
+  }
+
+  .modal-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #c44569;
+    margin-bottom: 20px;
+  }
+
+  .time-inputs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .time-inputs input {
+    flex: 1;
+    padding: 13px 14px;
+    border: 2px solid #f0e0d6;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #5a4a3e;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .time-inputs input:focus {
+    border-color: #f78fb3;
+  }
+
+  .modal-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-confirm {
+    background: linear-gradient(135deg, #f78fb3, #f8a5c2);
+    color: #fff;
+    padding: 15px 0;
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 14px rgba(247, 143, 179, 0.35);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-confirm:active {
+    transform: scale(0.96);
+  }
+
+  .btn-back {
+    background: transparent;
+    color: #a0886e;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 8px;
+    -webkit-tap-highlight-color: transparent;
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+  <div class="heart-icon">&#10084;&#65039;</div>
+  <div class="title">我们一起出去玩吧</div>
+  <div class="message">这个周末<br>一起去看电影 &#127916;<br>然后去你最喜欢的餐厅</div>
+
+  <div class="btn-group" id="btns">
+    <button class="btn btn-yes" onclick="openModal()">好呀！&#128150;</button>
+    <button class="btn btn-no" id="btnNo" onmouseenter="fleeBtn()">&#128566; 还是算啦</button>
+  </div>
+
+  <div class="result" id="result"></div>
+  <div class="note"><span>&#128273; Demo 模式</span> &#183; 点击按钮查看效果</div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title">&#128197; 选个时间吧~</div>
+    <div class="time-inputs">
+      <input type="date" id="dateInput">
+      <input type="time" id="timeInput">
+    </div>
+    <div class="modal-btns">
+      <button class="btn-confirm" onclick="pickCustomTime()">就这个时间！&#128150;</button>
+      <button class="btn-back" onclick="closeModal()">我再想想</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var DEMO_MODE = false;
+var SCKEY = "SCT381007TItfyc8SrV63cgDI5oM6GTsyq";
+var INVITE_TEXT = "一起去看电影";
+
+var today = new Date().toISOString().split("T")[0];
+var dateEl = document.getElementById("dateInput");
+var timeEl = document.getElementById("timeInput");
+dateEl.min = today;
+dateEl.value = today;
+timeEl.value = "19:00";
+
+function openModal() {
+  document.getElementById("modalOverlay").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("modalOverlay").classList.remove("open");
+}
+
+function pickCustomTime() {
+  var result = document.getElementById("result");
+  var btns = document.getElementById("btns");
+  var noBtn = document.getElementById("btnNo");
+  var date = dateEl.value;
+  var time = timeEl.value;
+
+  if (!date || !time) {
+    alert("请选择日期和时间~");
+    return;
+  }
+
+  var displayDate = date.replace(/-/g, "/");
+  var display = displayDate + " " + time;
+
+  closeModal();
+  spawnEmojis(["&#129395;","&#128525;","&#127881;","&#10024;","&#128150;"]);
+  result.className = "result show";
+  result.innerHTML = "&#10024; " + display + "，不见不散~";
+
+  dateEl.disabled = true;
+  timeEl.disabled = true;
+  btns.querySelectorAll(".btn").forEach(function(b) {
+    b.style.opacity = "0.5";
+    b.style.pointerEvents = "none";
+  });
+  noBtn.onmouseenter = null;
+  document.getElementById("modalOverlay").style.pointerEvents = "none";
+
+  if (DEMO_MODE) {
+    console.log("[Demo] 对方选了: " + display);
+  } else {
+    var text = "&#129395; 对方接受了！选了 " + display + " - " + INVITE_TEXT;
+    fetch("https://sctapi.ftqq.com/" + SCKEY + ".send?title=" + encodeURIComponent(text))
+      .catch(function(e) { console.error("通知发送失败:", e); });
+  }
+}
+
+var fleeCount = 0;
+
+function fleeBtn() {
+  var btn = document.getElementById("btnNo");
+  fleeCount++;
+
+  if (fleeCount >= 3) {
+    var r = btn.getBoundingClientRect();
+    btn.style.transition = "transform 0.6s ease-in, opacity 0.3s ease-in 0.3s";
+    btn.style.transform = "translate(" + (window.innerWidth - r.left + 200) + "px, " + (-r.top - 200) + "px)";
+    btn.style.opacity = "0";
+    btn.style.pointerEvents = "none";
+    return;
+  }
+
+  var x = (Math.random() - 0.5) * 300;
+  var y = (Math.random() - 0.5) * 260;
+  btn.style.transition = "transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)";
+  btn.style.transform = "translate(" + x + "px, " + y + "px)";
+}
+
+function spawnEmojis(emojis) {
+  emojis.forEach(function(emoji, i) {
+    setTimeout(function() {
+      var el = document.createElement("div");
+      el.className = "emoji-float";
+      el.innerHTML = emoji;
+      el.style.left = (20 + Math.random() * 60) + "%";
+      el.style.top = (60 + Math.random() * 20) + "%";
+      document.body.appendChild(el);
+      setTimeout(function() { el.remove(); }, 1500);
+    }, i * 100);
+  });
+}
+</script>
+
+</body>
+</html>
