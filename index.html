@@ -459,6 +459,9 @@ dateEl.min = today;
 dateEl.value = today;
 timeEl.value = "19:00";
 
+dateEl.addEventListener("click", function() { this.showPicker(); });
+timeEl.addEventListener("click", function() { this.showPicker(); });
+
 var currentPage = 1;
 
 function goTo(page) {
