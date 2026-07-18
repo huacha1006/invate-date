@@ -99,6 +99,9 @@
   .btn-no {
     background: #f0e6da;
     color: #a0886e;
+    position: relative;
+    left: 0;
+    top: 0;
   }
 
   .btn-no:hover {
@@ -264,7 +267,7 @@
 
   <div class="btn-group" id="btns">
     <button class="btn btn-yes" onclick="openModal()">好呀！&#128150;</button>
-    <button class="btn btn-no" id="btnNo" onmouseenter="fleeBtn()">&#128566; 还是算啦</button>
+    <button class="btn btn-no" id="btnNo" onmouseenter="fleeBtn()" ontouchstart="fleeBtn()">&#128566; 还是算啦</button>
   </div>
 
   <div class="result" id="result"></div>
@@ -332,6 +335,7 @@ function pickCustomTime() {
     b.style.pointerEvents = "none";
   });
   noBtn.onmouseenter = null;
+  noBtn.ontouchstart = null;
   document.getElementById("modalOverlay").style.pointerEvents = "none";
 
   if (DEMO_MODE) {
@@ -344,15 +348,21 @@ function pickCustomTime() {
 }
 
 var fleeCount = 0;
+var fleeing = false;
 
 function fleeBtn() {
+  if (fleeing) return;
+  fleeing = true;
+  setTimeout(function() { fleeing = false; }, 300);
+
   var btn = document.getElementById("btnNo");
   fleeCount++;
 
   if (fleeCount >= 3) {
     var r = btn.getBoundingClientRect();
-    btn.style.transition = "transform 0.6s ease-in, opacity 0.3s ease-in 0.3s";
-    btn.style.transform = "translate(" + (window.innerWidth - r.left + 200) + "px, " + (-r.top - 200) + "px)";
+    btn.style.transition = "left 0.6s ease-in, top 0.6s ease-in, opacity 0.3s ease-in 0.3s";
+    btn.style.left = (window.innerWidth - r.left + 200) + "px";
+    btn.style.top = (-r.top - 200) + "px";
     btn.style.opacity = "0";
     btn.style.pointerEvents = "none";
     return;
@@ -360,8 +370,9 @@ function fleeBtn() {
 
   var x = (Math.random() - 0.5) * 300;
   var y = (Math.random() - 0.5) * 260;
-  btn.style.transition = "transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)";
-  btn.style.transform = "translate(" + x + "px, " + y + "px)";
+  btn.style.transition = "left 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)";
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
 }
 
 function spawnEmojis(emojis) {
