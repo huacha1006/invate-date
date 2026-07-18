@@ -102,6 +102,7 @@
     position: relative;
     left: 0;
     top: 0;
+    z-index: 1;
   }
 
   .btn-no:hover {
@@ -267,7 +268,7 @@
 
   <div class="btn-group" id="btns">
     <button class="btn btn-yes" onclick="openModal()">好呀！&#128150;</button>
-    <button class="btn btn-no" id="btnNo" onmouseenter="fleeBtn()" ontouchstart="fleeBtn()">&#128566; 还是算啦</button>
+    <button class="btn btn-no" id="btnNo" onmouseenter="fleeBtn(event)" ontouchstart="fleeBtn(event)">&#128566; 还是算啦</button>
   </div>
 
   <div class="result" id="result"></div>
@@ -349,7 +350,8 @@ function pickCustomTime() {
 var fleeCount = 0;
 var fleeing = false;
 
-function fleeBtn() {
+function fleeBtn(e) {
+  if (e) { e.preventDefault(); e.stopPropagation(); }
   if (fleeing) return;
   fleeing = true;
   setTimeout(function() { fleeing = false; }, 300);
