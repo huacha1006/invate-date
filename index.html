@@ -19,20 +19,44 @@
     padding: 20px;
   }
 
+  /* ---- Pages ---- */
+  #pages {
+    position: relative;
+    max-width: 380px;
+    width: 100%;
+    height: 580px;
+  }
+
+  .page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(40px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .page.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  .page.exit-left {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
   .card {
     background: #fffbf5;
     border-radius: 24px;
     padding: 48px 36px 40px;
-    max-width: 380px;
     width: 100%;
     text-align: center;
     box-shadow: 0 20px 60px rgba(252, 182, 159, 0.3), 0 4px 12px rgba(0,0,0,0.05);
-    animation: floatIn 0.7s ease-out;
-  }
-
-  @keyframes floatIn {
-    from { opacity: 0; transform: translateY(30px) scale(0.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   .heart-icon {
@@ -54,11 +78,17 @@
     letter-spacing: 2px;
   }
 
+  .subtitle {
+    font-size: 14px;
+    color: #b0947e;
+    margin-bottom: 8px;
+  }
+
   .message {
     font-size: 16px;
     color: #786452;
     line-height: 1.8;
-    margin-bottom: 36px;
+    margin-bottom: 32px;
     white-space: pre-line;
   }
 
@@ -92,10 +122,6 @@
     box-shadow: 0 6px 20px rgba(247, 143, 179, 0.4);
   }
 
-  .btn-yes:hover {
-    box-shadow: 0 8px 28px rgba(247, 143, 179, 0.55);
-  }
-
   .btn-no {
     background: #f0e6da;
     color: #a0886e;
@@ -105,26 +131,197 @@
     z-index: 1;
   }
 
-  .btn-no:hover {
-    background: #e8d8c4;
+  .btn-no:hover { background: #e8d8c4; }
+
+  .btn-group:has(.btn-no:hover) .btn-yes {
+    transform: scale(1.12);
+    font-size: 22px;
+    box-shadow: 0 8px 26px rgba(247, 143, 179, 0.55);
   }
 
-  .result {
-    margin-top: 24px;
+  /* ---- Page 2: Input Fields ---- */
+  .field-label {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+    color: #b0947e;
+    margin-bottom: 6px;
+    margin-top: 16px;
+    letter-spacing: 1px;
+  }
+
+  .field-label:first-child { margin-top: 0; }
+
+  .field-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #f0e0d6;
+    border-radius: 14px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #5a4a3e;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .field-input:focus {
+    border-color: #f78fb3;
+  }
+
+  .btn-back {
+    background: transparent;
+    color: #a0886e;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 10px;
+    margin-top: 12px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---- Page 3: Food Grid ---- */
+  .food-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .food-card {
+    background: #fff;
+    border: 2px solid #f0e0d6;
+    border-radius: 14px;
+    padding: 14px 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #5a4a3e;
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  .food-card:hover {
+    border-color: #f78fb3;
+    background: #fff5f5;
+  }
+
+  .food-card:active {
+    transform: scale(0.96);
+  }
+
+  .food-card .food-emoji {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 4px;
+  }
+
+  /* ---- Page 4: 邀请卡 ---- */
+  .invite-card {
+    background: #fffbf5;
+    border-radius: 24px;
+    padding: 40px 30px 36px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(252, 182, 159, 0.3), 0 4px 12px rgba(0,0,0,0.05);
+    border: 3px solid #fde0dc;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .invite-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 60px; height: 4px;
+    background: linear-gradient(90deg, #f78fb3, #fcb69f, #f78fb3);
+    border-radius: 2px;
+  }
+
+  .invite-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 60px; height: 4px;
+    background: linear-gradient(90deg, #f78fb3, #fcb69f, #f78fb3);
+    border-radius: 2px;
+  }
+
+  .invite-emble {
+    font-size: 48px;
+    margin-bottom: 10px;
+    animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .invite-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #c44569;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+
+  .invite-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #f0d0c0, transparent);
+    margin: 0 auto 20px;
+    width: 80%;
+  }
+
+  .invite-info {
+    text-align: left;
+    max-width: 240px;
+    margin: 0 auto 24px;
+  }
+
+  .invite-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dotted #f0d0c0;
+  }
+
+  .invite-row:last-child { border-bottom: none; }
+
+  .invite-row .row-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .invite-row .row-label {
+    font-size: 13px;
+    color: #b0947e;
+    width: 44px;
+    flex-shrink: 0;
+  }
+
+  .invite-row .row-value {
     font-size: 17px;
     font-weight: 600;
+    color: #5a4a3e;
+  }
+
+  .invite-closing {
+    font-size: 18px;
     color: #c44569;
-    animation: fadeInUp 0.4s ease-out;
-    display: none;
+    font-weight: 600;
+    letter-spacing: 2px;
   }
 
-  .result.show {
-    display: block;
+  .invite-sign {
+    margin-top: 16px;
+    font-size: 14px;
+    color: #b0947e;
+    letter-spacing: 1px;
   }
 
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes bounceIn {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.15); }
+    100% { transform: scale(1); }
   }
 
   .emoji-float {
@@ -140,152 +337,114 @@
     100% { opacity: 0; transform: translateY(-120px) scale(1.8); }
   }
 
-  .btn-group:has(.btn-no:hover) .btn-yes {
-    transform: scale(1.12);
-    font-size: 22px;
-    box-shadow: 0 8px 26px rgba(247, 143, 179, 0.55);
-  }
-
-  .note {
-    margin-top: 24px;
-    font-size: 12px;
-    color: #c0b2a4;
-  }
-
-  .note span {
-    background: #fff0e0;
-    border-radius: 8px;
-    padding: 2px 8px;
-  }
-
-  /* ---- Modal ---- */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.45);
+  .step-dots {
     display: flex;
-    align-items: center;
     justify-content: center;
-    z-index: 1000;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s;
+    gap: 8px;
+    margin-top: 20px;
   }
 
-  .modal-overlay.open {
-    opacity: 1;
-    pointer-events: auto;
+  .step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e0d0c0;
+    transition: background 0.3s, transform 0.3s;
   }
 
-  .modal {
-    background: #fffbf5;
-    border-radius: 20px;
-    padding: 36px 30px 30px;
-    max-width: 340px;
-    width: 90%;
-    text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-    transform: scale(0.9);
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .modal-overlay.open .modal {
-    transform: scale(1);
-  }
-
-  .modal-title {
-    font-size: 22px;
-    font-weight: 700;
-    color: #c44569;
-    margin-bottom: 20px;
-  }
-
-  .time-inputs {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-
-  .time-inputs input {
-    flex: 1;
-    padding: 13px 14px;
-    border: 2px solid #f0e0d6;
-    border-radius: 12px;
-    font-size: 15px;
-    font-family: inherit;
-    color: #5a4a3e;
-    background: #fff;
-    outline: none;
-    transition: border-color 0.2s;
-    -webkit-appearance: none;
-  }
-
-  .time-inputs input:focus {
-    border-color: #f78fb3;
-  }
-
-  .modal-btns {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .btn-confirm {
-    background: linear-gradient(135deg, #f78fb3, #f8a5c2);
-    color: #fff;
-    padding: 15px 0;
-    border: none;
-    border-radius: 14px;
-    font-size: 18px;
-    font-weight: 600;
-    cursor: pointer;
-    letter-spacing: 1px;
-    box-shadow: 0 4px 14px rgba(247, 143, 179, 0.35);
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .btn-confirm:active {
-    transform: scale(0.96);
-  }
-
-  .btn-back {
-    background: transparent;
-    color: #a0886e;
-    border: none;
-    font-size: 15px;
-    cursor: pointer;
-    padding: 8px;
-    -webkit-tap-highlight-color: transparent;
-  }
+  .step-dot.done { background: #f78fb3; }
+  .step-dot.current { background: #c44569; transform: scale(1.3); }
 </style>
 </head>
 <body>
 
-<div class="card" id="mainCard">
-  <div class="heart-icon">&#10084;&#65039;</div>
-  <div class="title">我们一起出去玩吧</div>
-  <div class="message">这个周末<br>一起去看电影 &#127916;<br>然后去你最喜欢的餐厅</div>
+<div id="pages">
 
-  <div class="btn-group" id="btns">
-    <button class="btn btn-yes" onclick="openModal()">好呀！&#128150;</button>
-    <button class="btn btn-no" id="btnNo" onmouseenter="fleeBtn(event)" ontouchstart="fleeBtn(event)">&#128566; 还是算啦</button>
-  </div>
-
-  <div class="result" id="result"></div>
-</div>
-
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal">
-    <div class="modal-title">&#128197; 选个时间吧~</div>
-    <div class="time-inputs">
-      <input type="date" id="dateInput">
-      <input type="time" id="timeInput">
-    </div>
-    <div class="modal-btns">
-      <button class="btn-confirm" onclick="pickCustomTime()">就这个时间！&#128150;</button>
-      <button class="btn-back" onclick="closeModal()">我再想想</button>
+  <!-- ====== Page 1: 邀约 ====== -->
+  <div class="page active" id="page1">
+    <div class="card">
+      <div class="heart-icon">&#10084;&#65039;</div>
+      <div class="title">我们一起出去玩吧</div>
+      <div class="message">这个周末<br>一起去看电影 &#127916;<br>然后去你最喜欢的餐厅</div>
+      <div class="btn-group" id="btns">
+        <button class="btn btn-yes" onclick="goTo(2)">好呀！&#128150;</button>
+        <button class="btn btn-no" id="btnNo" onmouseenter="fleeBtn(event)" ontouchstart="fleeBtn(event)">&#128566; 还是算啦</button>
+      </div>
     </div>
   </div>
+
+  <!-- ====== Page 2: 有空吗 ====== -->
+  <div class="page" id="page2">
+    <div class="card">
+      <div class="title">你什么时候有空呀~</div>
+      <div class="subtitle">挑个你方便的时间</div>
+
+      <label class="field-label">&#128197; 选一天</label>
+      <input type="date" class="field-input" id="dateInput">
+
+      <label class="field-label">&#128338; 几点见</label>
+      <input type="time" class="field-input" id="timeInput">
+
+      <div class="btn-group" style="margin-top:24px">
+        <button class="btn btn-yes" onclick="pickTime()">就这个时间！&#128150;</button>
+      </div>
+      <button class="btn-back" onclick="goTo(1)">&#8592; 回上一步</button>
+    </div>
+  </div>
+
+  <!-- ====== Page 3: 吃的 ====== -->
+  <div class="page" id="page3">
+    <div class="card">
+      <div class="title">想吃什么呀~</div>
+      <div class="subtitle">挑一个你最想吃的</div>
+      <div class="food-grid" id="foodGrid">
+        <div class="food-card" onclick="pickFood('火锅')"><span class="food-emoji">&#127754;</span>火锅</div>
+        <div class="food-card" onclick="pickFood('日料')"><span class="food-emoji">&#127843;</span>日料</div>
+        <div class="food-card" onclick="pickFood('西餐')"><span class="food-emoji">&#129385;</span>西餐</div>
+        <div class="food-card" onclick="pickFood('烧烤')"><span class="food-emoji">&#127830;</span>烧烤</div>
+        <div class="food-card" onclick="pickFood('韩料')"><span class="food-emoji">&#127835;</span>韩料</div>
+        <div class="food-card" onclick="pickFood('海鲜')"><span class="food-emoji">&#129438;</span>海鲜</div>
+        <div class="food-card" onclick="pickFood('川菜')"><span class="food-emoji">&#127798;</span>川菜</div>
+        <div class="food-card" onclick="pickFood('甜品')"><span class="food-emoji">&#127856;</span>甜品</div>
+      </div>
+      <button class="btn-back" onclick="goTo(2)">&#8592; 回上一步</button>
+    </div>
+  </div>
+
+  <!-- ====== Page 4: 邀请卡 ====== -->
+  <div class="page" id="page4">
+    <div class="invite-card">
+      <div class="invite-emble">&#128140;</div>
+      <div class="invite-title">约会已定</div>
+      <div class="invite-divider"></div>
+      <div class="invite-info">
+        <div class="invite-row">
+          <span class="row-icon">&#128197;</span>
+          <span class="row-label">日期</span>
+          <span class="row-value" id="sDate"></span>
+        </div>
+        <div class="invite-row">
+          <span class="row-icon">&#9200;</span>
+          <span class="row-label">时间</span>
+          <span class="row-value" id="sTime"></span>
+        </div>
+        <div class="invite-row">
+          <span class="row-icon">&#127860;</span>
+          <span class="row-label">吃什么</span>
+          <span class="row-value" id="sFood"></span>
+        </div>
+        <div class="invite-row">
+          <span class="row-icon">&#128205;</span>
+          <span class="row-label">地点</span>
+          <span class="row-value">待定</span>
+        </div>
+      </div>
+      <div class="invite-divider"></div>
+      <div class="invite-closing">期待与你相见</div>
+      <div class="invite-sign">&#8212;&#8212; 你的专属邀约</div>
+    </div>
+  </div>
+
 </div>
 
 <script>
@@ -300,18 +459,36 @@ dateEl.min = today;
 dateEl.value = today;
 timeEl.value = "19:00";
 
-function openModal() {
-  document.getElementById("modalOverlay").classList.add("open");
+var currentPage = 1;
+
+function goTo(page) {
+  if (page === currentPage) return;
+
+  var oldEl = document.getElementById("page" + currentPage);
+  var newEl = document.getElementById("page" + page);
+
+  if (page > currentPage) {
+    oldEl.classList.remove("active");
+    oldEl.classList.add("exit-left");
+    newEl.classList.add("active");
+  } else {
+    oldEl.classList.remove("active");
+    oldEl.classList.add("exit-left");
+    newEl.classList.add("active");
+  }
+
+  setTimeout(function() {
+    oldEl.classList.remove("exit-left");
+  }, 400);
+
+  currentPage = page;
+  if (page === 1) fadeInBtns();
 }
 
-function closeModal() {
-  document.getElementById("modalOverlay").classList.remove("open");
-}
+var pickedDate = "";
+var pickedTime = "";
 
-function pickCustomTime() {
-  var result = document.getElementById("result");
-  var btns = document.getElementById("btns");
-  var noBtn = document.getElementById("btnNo");
+function pickTime() {
   var date = dateEl.value;
   var time = timeEl.value;
 
@@ -320,28 +497,39 @@ function pickCustomTime() {
     return;
   }
 
-  var displayDate = date.replace(/-/g, "/");
-  var display = displayDate + " " + time;
+  pickedDate = date.replace(/-/g, "/");
+  pickedTime = time;
 
-  closeModal();
-  spawnEmojis(["&#129395;","&#128525;","&#127881;","&#10024;","&#128150;"]);
-  result.className = "result show";
-  result.innerHTML = "&#10024; " + display + "，不见不散~";
+  goTo(3);
+}
 
-  dateEl.disabled = true;
-  timeEl.disabled = true;
-  btns.querySelectorAll(".btn").forEach(function(b) {
-    b.style.opacity = "0.5";
-    b.style.pointerEvents = "none";
-  });
-  noBtn.onmouseenter = null;
-  noBtn.ontouchstart = null;
-  document.getElementById("modalOverlay").style.pointerEvents = "none";
+function pickFood(food) {
+  var display = pickedDate + " " + pickedTime;
+
+  var cards = document.querySelectorAll(".food-card");
+  cards.forEach(function(c) { c.style.pointerEvents = "none"; });
+  for (var i = 0; i < cards.length; i++) {
+    if (cards[i].textContent.trim() === food) {
+      cards[i].style.borderColor = "#f78fb3";
+      cards[i].style.background = "#fff0f5";
+    } else {
+      cards[i].style.opacity = "0.4";
+    }
+  }
+
+  goTo(4);
+  document.getElementById("sDate").textContent = pickedDate;
+  document.getElementById("sTime").textContent = pickedTime;
+  document.getElementById("sFood").textContent = food;
+
+  setTimeout(function() {
+    spawnEmojis(["&#129395;","&#128525;","&#127881;","&#10024;","&#128150;"]);
+  }, 300);
 
   if (DEMO_MODE) {
-    console.log("[Demo] 对方选了: " + display);
+    console.log("[Demo] 对方选了: " + display + " 吃 " + food);
   } else {
-    var text = "&#129395; 对方接受了！选了 " + display + " - " + INVITE_TEXT;
+    var text = "对方接受了！" + display + " 吃" + food + " - " + INVITE_TEXT;
     fetch("https://sctapi.ftqq.com/" + SCKEY + ".send?title=" + encodeURIComponent(text))
       .catch(function(e) { console.error("通知发送失败:", e); });
   }
@@ -374,6 +562,13 @@ function fleeBtn(e) {
   btn.style.transition = "left 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)";
   btn.style.left = x + "px";
   btn.style.top = y + "px";
+}
+
+function fadeInBtns() {
+  var btns = document.getElementById("btns");
+  btns.style.opacity = "0";
+  btns.style.transition = "opacity 0.4s";
+  setTimeout(function() { btns.style.opacity = "1"; }, 100);
 }
 
 function spawnEmojis(emojis) {
